@@ -1,0 +1,1706 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fajar Bakery - Toko Bakery Terbaik</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #f8a488;
+            --secondary: #d87c56;
+            --accent: #6b4226;
+            --light: #fff9f5;
+            --dark: #3c2a21;
+        }
+
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header & Navigation */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo i {
+            color: var(--secondary);
+            font-size: 2rem;
+        }
+
+        .logo h1 {
+            font-size: 1.8rem;
+            color: var(--accent);
+        }
+
+        .logo span {
+            color: var(--secondary);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--secondary);
+        }
+
+        .cart-icon {
+            position: relative;
+            cursor: pointer;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            background-color: var(--secondary);
+            color: white;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--accent);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
+                        url('https://images.unsplash.com/photo-1509440159596-0249088772ff?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1472&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 100px 20px;
+            margin-bottom: 50px;
+        }
+
+        .hero h2 {
+            font-size: 3.2rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.5);
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--primary);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: var(--secondary);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-outline {
+            display: inline-block;
+            background-color: transparent;
+            color: var(--secondary);
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            border: 2px solid var(--secondary);
+            cursor: pointer;
+        }
+
+        .btn-outline:hover {
+            background-color: var(--secondary);
+            color: white;
+        }
+
+        /* Products Section - Daftar/List Style */
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--accent);
+            margin-bottom: 10px;
+        }
+
+        .section-title p {
+            color: #666;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .products-list {
+            margin-bottom: 60px;
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .product-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 25px;
+            border-bottom: 1px solid #f0f0f0;
+            transition: background-color 0.3s;
+        }
+
+        .product-item:hover {
+            background-color: #fff9f5;
+        }
+
+        .product-item:last-child {
+            border-bottom: none;
+        }
+
+        .product-info {
+            flex: 1;
+        }
+
+        .product-info h3 {
+            font-size: 1.4rem;
+            margin-bottom: 8px;
+            color: var(--accent);
+        }
+
+        .product-info p {
+            color: #666;
+            font-size: 0.95rem;
+            max-width: 600px;
+        }
+
+        .product-price {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .price {
+            font-weight: bold;
+            font-size: 1.3rem;
+            color: var(--secondary);
+            min-width: 100px;
+            text-align: right;
+        }
+
+        .add-to-cart {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .add-to-cart:hover {
+            background-color: var(--secondary);
+        }
+
+        /* About Section */
+        .about {
+            background-color: white;
+            padding: 60px 20px;
+            margin-bottom: 60px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+        }
+
+        .about-img {
+            flex: 1;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .about-img img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .about-text {
+            flex: 1;
+        }
+
+        .about-text h2 {
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+            color: var(--accent);
+        }
+
+        .about-text p {
+            margin-bottom: 20px;
+            color: #555;
+        }
+
+        /* Contact & Order Form */
+        .contact-order {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        .contact-info, .order-form {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .contact-info h3, .order-form h3 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: var(--accent);
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .contact-item i {
+            width: 40px;
+            height: 40px;
+            background-color: var(--light);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            color: var(--secondary);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #555;
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 50px 0 20px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-column h3 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-column ul li a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-column ul li a:hover {
+            color: var(--primary);
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-icons a {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            transition: all 0.3s;
+        }
+
+        .social-icons a:hover {
+            background-color: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+
+        /* Cart Modal */
+        .cart-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            width: 100%;
+            max-width: 400px;
+            background-color: white;
+            box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+            overflow-y: auto;
+            transform: translateX(100%);
+            transition: transform 0.3s;
+        }
+
+        .cart-modal.active {
+            display: block;
+            transform: translateX(0);
+        }
+
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .cart-header h3 {
+            font-size: 1.5rem;
+            color: var(--accent);
+        }
+
+        .close-cart {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #777;
+        }
+
+        .cart-items {
+            padding: 20px;
+        }
+
+        .cart-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .cart-item-img {
+            width: 70px;
+            height: 70px;
+            object-fit: cover;
+            border-radius: 5px;
+            margin-right: 15px;
+            background-color: #f5f5f5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ccc;
+        }
+
+        .cart-item-details {
+            flex: 1;
+        }
+
+        .cart-item-details h4 {
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+        }
+
+        .cart-item-price {
+            color: var(--secondary);
+            font-weight: bold;
+        }
+
+        .cart-item-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 8px;
+        }
+
+        .cart-item-actions button {
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            background-color: #f0f0f0;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .cart-item-quantity {
+            font-weight: bold;
+        }
+
+        .cart-total {
+            padding: 20px;
+            border-top: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .cart-actions {
+            padding: 0 20px 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 999;
+        }
+
+        .overlay.active {
+            display: block;
+        }
+
+        /* Receipt Modal */
+        .receipt-modal {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 90%;
+            max-width: 500px;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            z-index: 1001;
+            overflow: hidden;
+        }
+
+        .receipt-modal.active {
+            display: block;
+        }
+
+        .receipt-header {
+            background-color: var(--accent);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            position: relative;
+        }
+
+        .receipt-header h3 {
+            font-size: 1.8rem;
+            margin-bottom: 5px;
+        }
+
+        .close-receipt-btn {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.3s;
+        }
+
+        .close-receipt-btn:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .receipt-content {
+            padding: 25px;
+            font-family: 'Courier New', monospace;
+            max-height: 60vh;
+            overflow-y: auto;
+        }
+
+        .receipt-store {
+            text-align: center;
+            margin-bottom: 20px;
+            border-bottom: 1px dashed #ddd;
+            padding-bottom: 15px;
+        }
+
+        .receipt-store h4 {
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+            color: var(--accent);
+        }
+
+        .receipt-info {
+            margin-bottom: 20px;
+        }
+
+        .receipt-info-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+
+        .receipt-info-row .label {
+            font-weight: bold;
+        }
+
+        .receipt-items {
+            margin-bottom: 20px;
+        }
+
+        .receipt-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            padding-bottom: 8px;
+            border-bottom: 1px dotted #eee;
+        }
+
+        .receipt-item-name {
+            flex: 2;
+        }
+
+        .receipt-item-qty {
+            flex: 1;
+            text-align: center;
+        }
+
+        .receipt-item-price {
+            flex: 1;
+            text-align: right;
+        }
+
+        .receipt-total {
+            border-top: 2px solid #333;
+            padding-top: 15px;
+            margin-top: 15px;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .receipt-total-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+
+        .receipt-footer {
+            text-align: center;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px dashed #ddd;
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .receipt-actions {
+            padding: 20px;
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            border-top: 1px solid #eee;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .about-content {
+                flex-direction: column;
+            }
+            
+            .about-img, .about-text {
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                position: fixed;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background-color: white;
+                padding: 20px;
+                box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+                transform: translateY(-100%);
+                opacity: 0;
+                visibility: hidden;
+                transition: all 0.3s;
+            }
+
+            nav.active {
+                transform: translateY(0);
+                opacity: 1;
+                visibility: visible;
+            }
+
+            nav ul {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .hero h2 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            .product-item {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+
+            .product-price {
+                width: 100%;
+                justify-content: space-between;
+            }
+
+            .cart-modal {
+                max-width: 100%;
+            }
+
+            .receipt-actions {
+                flex-direction: column;
+            }
+
+            .receipt-content {
+                max-height: 50vh;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero {
+                padding: 70px 20px;
+            }
+
+            .hero h2 {
+                font-size: 2rem;
+            }
+
+            .section-title h2 {
+                font-size: 2rem;
+            }
+
+            .contact-order {
+                grid-template-columns: 1fr;
+            }
+
+            .receipt-header h3 {
+                font-size: 1.5rem;
+            }
+
+            .close-receipt-btn {
+                top: 10px;
+                right: 10px;
+            }
+        }
+
+        /* Print styles for receipt */
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            .receipt-modal, .receipt-modal * {
+                visibility: visible;
+            }
+            .receipt-modal {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                max-width: 100%;
+                box-shadow: none;
+            }
+            .receipt-actions, .close-receipt-btn {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <i class="fas fa-bread-slice"></i>
+                <h1>Fajar <span>Bakery</span></h1>
+            </div>
+            
+            <nav id="main-nav">
+                <ul>
+                    <li><a href="#home">Beranda</a></li>
+                    <li><a href="#products">Produk</a></li>
+                    <li><a href="#about">Tentang Kami</a></li>
+                    <li><a href="#contact">Kontak</a></li>
+                    <li>
+                        <div class="cart-icon" id="cart-icon">
+                            <i class="fas fa-shopping-cart"></i>
+                            <div class="cart-count">0</div>
+                        </div>
+                    </li>
+                </ul>
+            </nav>
+            
+            <div class="mobile-menu-btn" id="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h2>fajar Barkery</h2>
+            <p>Dibuat dengan bahan-bahan terbaik dan resep tradisional medan. Nikmati kelezatan roti segar yang baru dipanggang setiap hari.</p>
+            <a href="#products" class="btn">Lihat Produk Kami</a>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="container" id="products">
+        <div class="section-title">
+            <h2>Produk Terlaris Kami</h2>
+            <p>Pilih dari berbagai macam roti, pastry, dan kue yang dibuat dengan cinta dan keahlian</p>
+        </div>
+        
+        <div class="products-list" id="products-list">
+            <!-- Produk akan diisi dengan JavaScript -->
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="container" id="about">
+        <div class="about">
+            <div class="about-content">
+                <div class="about-img">
+                    <img src="https://images.unsplash.com/photo-1555507036-ab794f27d2e9?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Toko Bakery Kami">
+                </div>
+                <div class="about-text">
+                    <h2>Tentang Fajar Bakery</h2>
+                    <p>Didirikan pada tahun 2000, Fajar Bakery telah menjadi toko roti favorit di kota ini. Kami mengkhususkan diri dalam roti artisan yang dibuat dengan teknik tradisional Medan.</p>
+                    <p>Setiap produk kami dibuat dengan bahan-bahan terbaik dan tanpa pengawet. Kami percaya bahwa kualitas terbaik datang dari kesederhanaan dan keahlian yang tepat.</p>
+                    <p>Kunjungi toko kami dan rasakan pengalaman membeli roti segar yang baru saja keluar dari oven setiap pagi.</p>
+                    <a href="#contact" class="btn">Kunjungi Toko Kami</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact & Order Section -->
+    <section class="container" id="contact">
+        <div class="contact-order">
+            <div class="contact-info">
+                <h3>Hubungi Kami</h3>
+                <div class="contact-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <div>
+                        <h4>Alamat</h4>
+                        <p>Jl.Ekawarni 1 no.37 kecamatan medan johor kelurahan Gedung johor</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-phone"></i>
+                    <div>
+                        <h4>Telepon</h4>
+                        <p>(021) 812637717250</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <div>
+                        <h4>Email</h4>
+                        <p>FajarBakery@gmail.com</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-clock"></i>
+                    <div>
+                        <h4>Jam Buka</h4>
+                        <p>Senin - Minggu: 06:00 - 20:00</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="order-form">
+                <h3>Pesan Sekarang</h3>
+                <form id="order-form">
+                    <div class="form-group">
+                        <label for="name">Nama Lengkap</label>
+                        <input type="text" id="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Nomor Telepon</label>
+                        <input type="tel" id="phone" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="product">Pilih Produk</label>
+                        <select id="product" required>
+                            <option value="">-- Pilih Produk --</option>
+                            <option value="Croissant">Croissant</option>
+                            <option value="Baguette">Baguette</option>
+                            <option value="Sourdough">Sourdough Bread</option>
+                            <option value="Pain au Chocolat">Pain au Chocolat</option>
+                            <option value="Macarons">Macarons Box (6 pcs)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="quantity">Jumlah</label>
+                        <input type="number" id="quantity" min="1" value="1" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="notes">Catatan Tambahan (opsional)</label>
+                        <textarea id="notes" placeholder="Contoh: Tambahkan coklat extra, dll."></textarea>
+                    </div>
+                    <button type="submit" class="btn" style="width: 100%;">Pesan Sekarang</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Fajar Bakery</h3>
+                    <p>Toko roti artisan dengan cita rasa autentik Medan. Segar setiap hari, dibuat dengan cinta.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Menu Cepat</h3>
+                    <ul>
+                        <li><a href="#home">Beranda</a></li>
+                        <li><a href="#products">Produk</a></li>
+                        <li><a href="#about">Tentang Kami</a></li>
+                        <li><a href="#contact">Kontak & Pemesanan</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Produk Unggulan</h3>
+                    <ul>
+                        <li><a href="#">Roti Gulung</a></li>
+                        <li><a href="#">Roti Pisang</a></li>
+                        <li><a href="#">Roti Caramel</a></li>
+                        <li><a href="#">Roti Bulat</a></li>
+                        <li><a href="#">Roti Lapis</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 Fajar Bakery. Hak Cipta Dilindungi.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cart Modal -->
+    <div class="overlay" id="overlay"></div>
+    
+    <div class="cart-modal" id="cart-modal">
+        <div class="cart-header">
+            <h3>Keranjang Belanja</h3>
+            <button class="close-cart" id="close-cart">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        
+        <div class="cart-items" id="cart-items">
+            <!-- Item keranjang akan diisi dengan JavaScript -->
+            <p id="empty-cart-message">Keranjang belanja Anda masih kosong.</p>
+        </div>
+        
+        <div class="cart-total">
+            <span>Total:</span>
+            <span id="cart-total-price">Rp 0</span>
+        </div>
+        
+        <div class="cart-actions">
+            <button class="btn" style="width: 100%;" id="checkout-btn">Lanjutkan Pembayaran</button>
+            <button class="btn-outline" style="width: 100%;" id="view-receipt-btn">Lihat Struk Sebelumnya</button>
+        </div>
+    </div>
+
+    <!-- Receipt Modal -->
+    <div class="receipt-modal" id="receipt-modal">
+        <div class="receipt-header">
+            <h3>STRUK PEMBAYARAN</h3>
+            <p>Fajar Bakery</p>
+            <button class="close-receipt-btn" id="close-receipt-btn-top">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="receipt-content" id="receipt-content">
+            <!-- Struk akan diisi dengan JavaScript -->
+        </div>
+        <div class="receipt-actions">
+            <button class="btn" id="print-receipt-btn"><i class="fas fa-print"></i> Cetak Struk</button>
+            <button class="btn-outline" id="close-receipt-btn-bottom">Tutup</button>
+        </div>
+    </div>
+
+    <script>
+        // Data produk bakery
+        const bakeryProducts = [
+            {
+                id: 1,
+                name: "Roti Gulung",
+                description: "Roti Gulung berlapis khas Medan dengan tekstur renyah di luar dan lembut di dalam.",
+                price: 5000,
+                image: ""
+            },
+            {
+                id: 2,
+                name: "Roti Pisang",
+                description: "Roti pisang khas Medan dengan kulit renyah dan bagian dalam yang lembut.",
+                price: 5000,
+                image: ""
+            },
+            {
+                id: 3,
+                name: "Roti Caramel",
+                description: "Roti Caramel alami dengan rasa manis yang khas dan tekstur kenyal.",
+                price: 5000,
+                image: ""
+            },
+            {
+                id: 4,
+                name: "Roti Bulat",
+                description: "Roti Bulat dengan isian coklat leleh di dalamnya, sempurna untuk sarapan.",
+                price: 5000,
+                image: ""
+            },
+            {
+                id: 5,
+                name: "Roti Sampan",
+                description: "Roti sampan yang renyah di luar dan lembut di dalam dengan berbagai rasa.",
+                price: 5000,
+                image: ""
+            },
+            {
+                id: 6,
+                name: "Roti Lapis",
+                description: "Roti lapis dengan taburan kayu manis dan icing glaze di atasnya.",
+                price: 5000,
+                image: ""
+            }
+        ];
+
+        // State keranjang dan struk
+        let cart = [];
+        let cartCount = 0;
+        let cartTotal = 0;
+        let receiptHistory = [];
+        let currentReceipt = null;
+
+        // DOM Elements
+        const productsList = document.getElementById('products-list');
+        const cartIcon = document.getElementById('cart-icon');
+        const cartModal = document.getElementById('cart-modal');
+        const closeCart = document.getElementById('close-cart');
+        const overlay = document.getElementById('overlay');
+        const cartItems = document.getElementById('cart-items');
+        const emptyCartMessage = document.getElementById('empty-cart-message');
+        const cartTotalPrice = document.getElementById('cart-total-price');
+        const checkoutBtn = document.getElementById('checkout-btn');
+        const viewReceiptBtn = document.getElementById('view-receipt-btn');
+        const orderForm = document.getElementById('order-form');
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mainNav = document.getElementById('main-nav');
+        const cartCountElement = document.querySelector('.cart-count');
+        const receiptModal = document.getElementById('receipt-modal');
+        const receiptContent = document.getElementById('receipt-content');
+        const printReceiptBtn = document.getElementById('print-receipt-btn');
+        const closeReceiptBtnBottom = document.getElementById('close-receipt-btn-bottom');
+        const closeReceiptBtnTop = document.getElementById('close-receipt-btn-top');
+
+        // Format harga ke Rupiah
+        function formatPrice(price) {
+            return new Intl.NumberFormat('id-ID', {
+                style: 'currency',
+                currency: 'IDR',
+                minimumFractionDigits: 0
+            }).format(price);
+        }
+
+        // Format tanggal
+        function formatDate(date) {
+            return new Intl.DateTimeFormat('id-ID', {
+                weekday: 'long',
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit'
+            }).format(date);
+        }
+
+        // Generate ID transaksi
+        function generateTransactionId() {
+            const now = new Date();
+            const year = now.getFullYear().toString().substr(-2);
+            const month = (now.getMonth() + 1).toString().padStart(2, '0');
+            const day = now.getDate().toString().padStart(2, '0');
+            const random = Math.floor(Math.random() * 1000).toString().padStart(3, '0');
+            return `TRX-${year}${month}${day}-${random}`;
+        }
+
+        // Render produk ke halaman
+        function renderProducts() {
+            productsList.innerHTML = '';
+            
+            bakeryProducts.forEach(product => {
+                const productItem = document.createElement('div');
+                productItem.className = 'product-item';
+                productItem.innerHTML = `
+                    <div class="product-info">
+                        <h3>${product.name}</h3>
+                        <p>${product.description}</p>
+                    </div>
+                    <div class="product-price">
+                        <div class="price">${formatPrice(product.price)}</div>
+                        <button class="add-to-cart" data-id="${product.id}">
+                            <i class="fas fa-plus"></i>
+                        </button>
+                    </div>
+                `;
+                
+                productsList.appendChild(productItem);
+            });
+            
+            // Tambahkan event listener untuk tombol "Tambah ke Keranjang"
+            document.querySelectorAll('.add-to-cart').forEach(button => {
+                button.addEventListener('click', function() {
+                    const productId = parseInt(this.getAttribute('data-id'));
+                    addToCart(productId);
+                });
+            });
+        }
+
+        // Tambah produk ke keranjang
+        function addToCart(productId) {
+            const product = bakeryProducts.find(p => p.id === productId);
+            
+            // Cek apakah produk sudah ada di keranjang
+            const existingItem = cart.find(item => item.id === productId);
+            
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({
+                    ...product,
+                    quantity: 1
+                });
+            }
+            
+            updateCart();
+            showNotification(`${product.name} ditambahkan ke keranjang`);
+        }
+
+        // Update tampilan keranjang
+        function updateCart() {
+            // Hitung total item dan total harga
+            cartCount = cart.reduce((total, item) => total + item.quantity, 0);
+            cartTotal = cart.reduce((total, item) => total + (item.price * item.quantity), 0);
+            
+            // Update counter keranjang
+            cartCountElement.textContent = cartCount;
+            
+            // Update tampilan keranjang modal
+            renderCartItems();
+            
+            // Update total harga
+            cartTotalPrice.textContent = formatPrice(cartTotal);
+            
+            // Tampilkan atau sembunyikan pesan keranjang kosong
+            if (cart.length === 0) {
+                emptyCartMessage.style.display = 'block';
+            } else {
+                emptyCartMessage.style.display = 'none';
+            }
+        }
+
+        // Render item keranjang
+        function renderCartItems() {
+            cartItems.innerHTML = '';
+            
+            if (cart.length === 0) {
+                cartItems.appendChild(emptyCartMessage);
+                emptyCartMessage.style.display = 'block';
+                return;
+            }
+            
+            emptyCartMessage.style.display = 'none';
+            
+            cart.forEach(item => {
+                const cartItem = document.createElement('div');
+                cartItem.className = 'cart-item';
+                cartItem.innerHTML = `
+                    <div class="cart-item-img">
+                        <i class="fas fa-bread-slice"></i>
+                    </div>
+                    <div class="cart-item-details">
+                        <h4>${item.name}</h4>
+                        <div class="cart-item-price">${formatPrice(item.price)}</div>
+                        <div class="cart-item-actions">
+                            <button class="decrease-quantity" data-id="${item.id}">-</button>
+                            <span class="cart-item-quantity">${item.quantity}</span>
+                            <button class="increase-quantity" data-id="${item.id}">+</button>
+                            <button class="remove-item" data-id="${item.id}" style="margin-left: auto;">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+                
+                cartItems.appendChild(cartItem);
+            });
+            
+            // Tambahkan event listener untuk tombol di keranjang
+            document.querySelectorAll('.decrease-quantity').forEach(button => {
+                button.addEventListener('click', function() {
+                    const productId = parseInt(this.getAttribute('data-id'));
+                    updateQuantity(productId, -1);
+                });
+            });
+            
+            document.querySelectorAll('.increase-quantity').forEach(button => {
+                button.addEventListener('click', function() {
+                    const productId = parseInt(this.getAttribute('data-id'));
+                    updateQuantity(productId, 1);
+                });
+            });
+            
+            document.querySelectorAll('.remove-item').forEach(button => {
+                button.addEventListener('click', function() {
+                    const productId = parseInt(this.getAttribute('data-id'));
+                    removeFromCart(productId);
+                });
+            });
+        }
+
+        // Update jumlah produk di keranjang
+        function updateQuantity(productId, change) {
+            const itemIndex = cart.findIndex(item => item.id === productId);
+            
+            if (itemIndex !== -1) {
+                cart[itemIndex].quantity += change;
+                
+                // Jika jumlah menjadi 0 atau kurang, hapus item dari keranjang
+                if (cart[itemIndex].quantity <= 0) {
+                    cart.splice(itemIndex, 1);
+                    showNotification("Produk dihapus dari keranjang");
+                }
+                
+                updateCart();
+            }
+        }
+
+        // Hapus produk dari keranjang
+        function removeFromCart(productId) {
+            const itemIndex = cart.findIndex(item => item.id === productId);
+            
+            if (itemIndex !== -1) {
+                cart.splice(itemIndex, 1);
+                updateCart();
+                showNotification("Produk dihapus dari keranjang");
+            }
+        }
+
+        // Tampilkan notifikasi
+        function showNotification(message) {
+            // Buat elemen notifikasi
+            const notification = document.createElement('div');
+            notification.textContent = message;
+            notification.style.cssText = `
+                position: fixed;
+                top: 100px;
+                right: 20px;
+                background-color: var(--secondary);
+                color: white;
+                padding: 15px 20px;
+                border-radius: 5px;
+                box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+                z-index: 10000;
+                transform: translateX(100%);
+                transition: transform 0.3s ease-out;
+            `;
+            
+            document.body.appendChild(notification);
+            
+            // Animasikan masuk
+            setTimeout(() => {
+                notification.style.transform = 'translateX(0)';
+            }, 10);
+            
+            // Hapus setelah 3 detik
+            setTimeout(() => {
+                notification.style.transform = 'translateX(100%)';
+                setTimeout(() => {
+                    document.body.removeChild(notification);
+                }, 300);
+            }, 3000);
+        }
+
+        // Tampilkan modal keranjang
+        function showCartModal() {
+            cartModal.classList.add('active');
+            overlay.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        // Sembunyikan modal keranjang
+        function hideCartModal() {
+            cartModal.classList.remove('active');
+            overlay.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Tampilkan modal struk
+        function showReceiptModal() {
+            receiptModal.classList.add('active');
+            overlay.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        // Sembunyikan modal struk
+        function hideReceiptModal() {
+            receiptModal.classList.remove('active');
+            overlay.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Generate struk pembayaran
+        function generateReceipt() {
+            const now = new Date();
+            const transactionId = generateTransactionId();
+            const formattedDate = formatDate(now);
+            
+            let receiptHTML = `
+                <div class="receipt-store">
+                    <h4>Fajar Bakery</h4>
+                    <p>Jl. Mayor No. 123, Medan Kota</p>
+                    <p>Telp: (021) 8126377173579</p>
+                </div>
+                
+                <div class="receipt-info">
+                    <div class="receipt-info-row">
+                        <span class="label">No. Transaksi:</span>
+                        <span>${transactionId}</span>
+                    </div>
+                    <div class="receipt-info-row">
+                        <span class="label">Tanggal:</span>
+                        <span>${formattedDate}</span>
+                    </div>
+                    <div class="receipt-info-row">
+                        <span class="label">Kasir:</span>
+                        <span>toko</span>
+                    </div>
+                </div>
+                
+                <div class="receipt-items">
+                    <div class="receipt-info-row" style="border-bottom: 1px solid #333; padding-bottom: 5px; margin-bottom: 10px;">
+                        <span class="label">Item</span>
+                        <span class="label">Qty</span>
+                        <span class="label">Harga</span>
+                    </div>
+            `;
+            
+            cart.forEach(item => {
+                const itemTotal = item.price * item.quantity;
+                receiptHTML += `
+                    <div class="receipt-item">
+                        <div class="receipt-item-name">${item.name}</div>
+                        <div class="receipt-item-qty">${item.quantity}</div>
+                        <div class="receipt-item-price">${formatPrice(itemTotal)}</div>
+                    </div>
+                `;
+            });
+            
+            receiptHTML += `
+                </div>
+                
+                <div class="receipt-total">
+                    <div class="receipt-total-row">
+                        <span>Subtotal:</span>
+                        <span>${formatPrice(cartTotal)}</span>
+                    </div>
+                    <div class="receipt-total-row">
+                        <span>Diskon:</span>
+                        <span>Rp 0</span>
+                    </div>
+                    <div class="receipt-total-row" style="font-size: 1.3rem;">
+                        <span><strong>TOTAL:</strong></span>
+                        <span><strong>${formatPrice(cartTotal)}</strong></span>
+                    </div>
+                </div>
+                
+                <div class="receipt-footer">
+                    <p>Terima kasih telah berbelanja di Fajar Bakery!</p>
+                    <p>Barang yang sudah dibeli tidak dapat ditukar/dikembalikan</p>
+                    <p>Simpan struk ini sebagai bukti pembayaran</p>
+                </div>
+            `;
+            
+            // Simpan struk ke history
+            currentReceipt = {
+                id: transactionId,
+                date: now,
+                items: [...cart],
+                total: cartTotal,
+                receiptHTML: receiptHTML
+            };
+            
+            receiptHistory.unshift(currentReceipt);
+            
+            // Simpan ke localStorage (maksimal 10 struk terakhir)
+            if (receiptHistory.length > 10) {
+                receiptHistory = receiptHistory.slice(0, 10);
+            }
+            localStorage.setItem('receiptHistory', JSON.stringify(receiptHistory));
+            
+            return receiptHTML;
+        }
+
+        // Tampilkan struk pembayaran
+        function showReceipt(receipt = null) {
+            let receiptHTML;
+            
+            if (receipt) {
+                // Tampilkan struk dari history
+                receiptHTML = receipt.receiptHTML;
+                currentReceipt = receipt;
+            } else {
+                // Generate struk baru dari keranjang
+                if (cart.length === 0) {
+                    alert("Keranjang belanja Anda kosong. Tambahkan produk terlebih dahulu.");
+                    return;
+                }
+                receiptHTML = generateReceipt();
+            }
+            
+            receiptContent.innerHTML = receiptHTML;
+            showReceiptModal();
+        }
+
+        // Proses checkout
+        function checkout() {
+            if (cart.length === 0) {
+                alert("Keranjang belanja Anda kosong. Tambahkan produk terlebih dahulu.");
+                return;
+            }
+            
+            // Tampilkan struk pembayaran
+            showReceipt();
+            
+            // Reset keranjang setelah checkout
+            cart = [];
+            updateCart();
+            hideCartModal();
+        }
+
+        // Tampilkan struk sebelumnya
+        function showPreviousReceipts() {
+            if (receiptHistory.length === 0) {
+                alert("Belum ada struk pembayaran yang tersimpan.");
+                return;
+            }
+            
+            let historyHTML = `
+                <div class="receipt-store">
+                    <h4>Riwayat Struk Pembayaran</h4>
+                    <p>Fajar Bakery</p>
+                </div>
+                
+                <div style="margin-top: 20px;">
+            `;
+            
+            receiptHistory.forEach((receipt, index) => {
+                const formattedDate = formatDate(new Date(receipt.date));
+                historyHTML += `
+                    <div style="border: 1px solid #ddd; border-radius: 5px; padding: 15px; margin-bottom: 15px; background-color: #f9f9f9;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                            <div>
+                                <strong>${receipt.id}</strong>
+                                <div style="font-size: 0.9rem; color: #666;">${formattedDate}</div>
+                            </div>
+                            <div>
+                                <strong>${formatPrice(receipt.total)}</strong>
+                            </div>
+                        </div>
+                        <div style="font-size: 0.9rem; margin-bottom: 10px;">
+                            ${receipt.items.length} item • ${receipt.items.reduce((total, item) => total + item.quantity, 0)} produk
+                        </div>
+                        <button class="btn" style="width: 100%; font-size: 0.9rem; padding: 8px;" onclick="viewReceipt('${receipt.id}')">
+                            <i class="fas fa-eye"></i> Lihat Struk
+                        </button>
+                    </div>
+                `;
+            });
+            
+            historyHTML += `</div>`;
+            
+            receiptContent.innerHTML = historyHTML;
+            showReceiptModal();
+        }
+
+        // Lihat struk tertentu
+        function viewReceipt(receiptId) {
+            const receipt = receiptHistory.find(r => r.id === receiptId);
+            if (receipt) {
+                showReceipt(receipt);
+            }
+        }
+
+        // Cetak struk
+        function printReceipt() {
+            window.print();
+        }
+
+        // Proses form pemesanan
+        function processOrderForm(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('name').value;
+            const phone = document.getElementById('phone').value;
+            const product = document.getElementById('product').value;
+            const quantity = document.getElementById('quantity').value;
+            const notes = document.getElementById('notes').value;
+            
+            if (!name || !phone || !product || !quantity) {
+                alert("Harap isi semua field yang wajib diisi.");
+                return;
+            }
+            
+            alert(`Terima kasih ${name}! Pesanan Anda untuk ${product} sebanyak ${quantity} telah diterima.\n\nKami akan menghubungi Anda di nomor ${phone} untuk konfirmasi lebih lanjut.${notes ? `\n\nCatatan: ${notes}` : ''}`);
+            
+            // Reset form
+            document.getElementById('order-form').reset();
+        }
+
+        // Toggle menu mobile
+        function toggleMobileMenu() {
+            mainNav.classList.toggle('active');
+        }
+
+        // Load receipt history dari localStorage
+        function loadReceiptHistory() {
+            const savedHistory = localStorage.getItem('receiptHistory');
+            if (savedHistory) {
+                try {
+                    receiptHistory = JSON.parse(savedHistory);
+                    // Konversi string date ke Date object
+                    receiptHistory.forEach(receipt => {
+                        receipt.date = new Date(receipt.date);
+                    });
+                } catch (e) {
+                    console.error("Error loading receipt history:", e);
+                    receiptHistory = [];
+                }
+            }
+        }
+
+        // Inisialisasi aplikasi
+        function init() {
+            // Load receipt history
+            loadReceiptHistory();
+            
+            // Render produk
+            renderProducts();
+            
+            // Event listeners
+            cartIcon.addEventListener('click', showCartModal);
+            closeCart.addEventListener('click', hideCartModal);
+            overlay.addEventListener('click', function() {
+                hideCartModal();
+                hideReceiptModal();
+            });
+            checkoutBtn.addEventListener('click', checkout);
+            viewReceiptBtn.addEventListener('click', showPreviousReceipts);
+            orderForm.addEventListener('submit', processOrderForm);
+            mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+            printReceiptBtn.addEventListener('click', printReceipt);
+            
+            // Tombol close untuk struk (dua tombol: di atas dan di bawah)
+            closeReceiptBtnBottom.addEventListener('click', hideReceiptModal);
+            closeReceiptBtnTop.addEventListener('click', hideReceiptModal);
+            
+            // Tutup modal struk dengan tombol ESC
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape') {
+                    hideReceiptModal();
+                    hideCartModal();
+                }
+            });
+            
+            // Tutup menu mobile saat klik link
+            document.querySelectorAll('nav a').forEach(link => {
+                link.addEventListener('click', () => {
+                    mainNav.classList.remove('active');
+                });
+            });
+            
+            // Smooth scroll untuk anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+            
+            // Expose function untuk global access
+            window.viewReceipt = viewReceipt;
+        }
+
+        // Jalankan aplikasi saat halaman dimuat
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>
